@@ -2,6 +2,8 @@
 //! never drops data: unknown fields and mistyped values go to `rescued`
 //! (Databricks' `_rescued_data` column) instead of failing.
 
+pub mod silver;
+
 use std::collections::BTreeMap;
 
 #[derive(Debug, Clone, PartialEq)]
