@@ -1,0 +1,9 @@
+[package]
+name = "wal"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+description = "Write-ahead log for minibricks: record framing, segments and recovery"
+
+[dependencies]
+crc32fast = "1.4"
