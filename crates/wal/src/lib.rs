@@ -8,6 +8,7 @@
 //! decodes as `Ok(None)`, so recovery can truncate the tail. A complete
 //! record whose checksum does not match is `Err(Corrupt)`.
 
+pub mod group;
 pub mod recovery;
 pub mod segment;
 

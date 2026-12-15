@@ -69,6 +69,13 @@ impl SegmentWriter {
     pub fn synced_len(&self) -> u64 {
         self.synced_len
     }
+
+    /// Syncs, then hands over the file and the next offset so a
+    /// concurrent writer (group commit) can take over the segment.
+    pub fn into_parts(mut self) -> io::Result<(File, u64)> {
+        let next = self.sync()?;
+        Ok((self.file, next))
+    }
 }
 
 #[cfg(test)]
